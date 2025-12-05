@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Login View -->
+        <section id="login-view" class="fade-in"
+            style="display: flex; flex-direction: column; justify-content: center; height: 80vh;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div
+                    style="width: 60px; height: 60px; background: #38bdf8; border-radius: 16px; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(56,189,248,0.4);">
+                    <i class="fa-solid fa-wallet" style="font-size: 1.8rem; color: #0F172A;"></i>
+                </div>
+                <h1>Welcome Back</h1>
+                <p class="subtitle">Manage your finances with ease.</p>
+            </div>
+
+            <div class="card">
+                <form id="login-form">
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="email" class="styled-input" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" class="styled-input" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary-large">
+                        <span>Sign In</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <p
+                        style="margin-top: 1.5rem; text-align: center; font-size: 0.85rem; color: var(--text-secondary);">
+                        Don't have an account? <span style="color: var(--accent-primary);">One will be created.</span>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="hidden fade-in">
+            <div class="dashboard-header">
+                <div class="user-pill">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="user-display">user@example.com</span>
+                </div>
+                <button onclick="logout()" class="logout-btn" title="Sign Out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+
+            <!-- Budget Card -->
+            <div class="card budget-card">
+                <p class="subtitle">Monthly Budget</p>
+                <div class="currency-input-wrapper">
+                    <span class="currency-symbol">₹</span>
+                    <input type="number" id="dashboard-budget" value="5000" placeholder="0">
+                </div>
+
+                <div class="stats-grid" style="margin-top: 2rem;">
+                    <div class="stat-item">
+                        <span class="stat-label">Spent</span>
+                        <span class="stat-value val-spent" id="dash-spent">₹0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Remaining</span>
+                        <span class="stat-value val-remaining" id="dash-remaining">₹5000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div style="margin: 1.5rem 0;">
+                <p class="subtitle"
+                    style="margin-bottom: 0.75rem; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">
+                    Quick Actions</p>
+                <div class="action-grid">
+                    <button class="action-btn" onclick="navigateTo('add-view')">
+                        <i class="fa-solid fa-plus" style="color: var(--accent-primary);"></i>
+                        <span>Add New</span>
+                    </button>
+                    <button class="action-btn" onclick="navigateTo('chart-view')">
+                        <i class="fa-solid fa-chart-pie" style="color: #A78BFA;"></i>
+                        <span>Analytics</span>
+                    </button>
+                    <button class="action-btn" onclick="navigateTo('history-view')">
+                        <i class="fa-solid fa-list-ul" style="color: #34D399;"></i>
+                        <span>History</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Expenses Preview -->
+            <div>
+                <div
+                    style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem;">
+                    <p class="subtitle" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Recent
+                    </p>
+                    <span style="font-size: 0.8rem; color: var(--accent-primary); cursor: pointer;"
+                        onclick="navigateTo('history-view')">View All</span>
+                </div>
+                <div id="recent-preview-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Expense View -->
+        <section id="add-view" class="hidden fade-in">
+            <div class="nav-header">
+                <button class="nav-back" onclick="navigateTo('dashboard-view')"><i
+                        class="fa-solid fa-arrow-left"></i></button>
+                <h2>New Expense</h2>
+            </div>
+
+            <div class="card">
+                <form id="add-form">
+                    <label class="subtitle" style="display: block; margin-bottom: 0.5rem;">When?</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-calendar" style="z-index: 2;"></i>
+                        <input type="date" id="add-date" class="styled-input" required style="position: relative;">
+                    </div>
+
+                    <label class="subtitle" style="display: block; margin-bottom: 0.5rem;">What for?</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-tag"></i>
+                        <input type="text" id="add-desc" class="styled-input" placeholder="e.g. Starbucks, Uber"
+                            required>
+                    </div>
+
+                    <label class="subtitle" style="display: block; margin-bottom: 0.5rem;">How much?</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <input type="number" id="add-amount" class="styled-input" step="0.01" placeholder="0.00"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn-primary-large" style="margin-top: 1.5rem;">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Save Transaction</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Chart View -->
+        <section id="chart-view" class="hidden fade-in">
+            <div class="nav-header">
+                <button class="nav-back" onclick="navigateTo('dashboard-view')"><i
+                        class="fa-solid fa-arrow-left"></i></button>
+                <h2>Analytics</h2>
+            </div>
+            <div class="card">
+                <div style="height: 350px; width: 100%;">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- History View -->
+        <section id="history-view" class="hidden fade-in">
+            <div class="nav-header">
+                <button class="nav-back" onclick="navigateTo('dashboard-view')"><i
+                        class="fa-solid fa-arrow-left"></i></button>
+                <h2>History</h2>
+            </div>
+            <div id="history-list">
+                <!-- Full List -->
+            </div>
+        </section>
+
+    </div>
+    <script src="app.js?v=6"></script>
+</body>
+
+</html>

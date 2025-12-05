@@ -1,0 +1,28 @@
+# Maven
+target/
+*.war
+*.ear
+*.apk
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Database
+data/
+*.db
+*.h2.db
+
+# OS
+.DS_Store
+Thumbs.db
